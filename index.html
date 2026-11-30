@@ -42,7 +42,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 .ref{font-weight:700}
 .q{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-bottom:6px}
 .w{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:15px;line-height:1.45}
-.w .a{font-weight:700}.w .a small{color:var(--mute);font-weight:400;margin-left:6px}
+.w .a{font-weight:700;color:var(--ink)}.w .a small{color:var(--mute);font-weight:400;margin-left:6px}
 .w .c{text-align:right;color:var(--ink)}
 .tag{font-size:12px;color:var(--acc);margin-right:6px}
 .chips{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:2px}.chips button{white-space:nowrap;font-size:13px;padding:6px 9px}
@@ -51,7 +51,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 .rom{font-size:.72em;color:var(--mute);font-family:system-ui,sans-serif;line-height:1.4}
 .hide-id .v:not(.rev) .id,.hide-ko .v:not(.rev) .ko{filter:blur(7px)}
 .v.rd{border-left:4px solid var(--acc)}
-.acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.acts button,.acts a button,#wp a button{font-size:13px;padding:6px 9px}.acts a,#wp a{text-decoration:none}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.acts button,.acts a button,#wp a button{font-size:13px;padding:6px 9px}.acts a,#wp a{text-decoration:none;color:var(--acc)}
 textarea.q{margin-top:10px}
 #ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 14px 30px}#ov[hidden]{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
@@ -79,7 +79,7 @@ textarea.q{margin-top:10px}
 
 <section id="sheet" aria-live="polite">
   <div class="top"><span class="ref" id="ref"></span><button id="close">Tutup</button></div>
-  <div class="acts"><button id="sk">🔊 한국어</button><button id="si">🔊 Indonesia</button><button id="slow"></button><button id="fav"></button><button id="rd"></button><button id="ed">✎ Teks</button><button id="vtb">🌐 Terjemahkan ayat</button><button id="shr">↗ Bagikan</button><a id="pg" target="_blank" rel="noopener"><button>Papago</button></a><a id="dl" target="_blank" rel="noopener"><button>DeepL</button></a></div>
+  <div class="acts"><button id="sk">🔊 한국어</button><button id="si">🔊 Indonesia</button><button id="slow"></button><button id="fav"></button><button id="rd"></button><button id="ed">✎ Teks</button><button id="vtb">🌐 Terjemahkan ayat</button><button id="shr">↗ Bagikan</button><a id="lPg" target="_blank" rel="noopener"><button>Papago</button></a><a id="lDl" target="_blank" rel="noopener"><button>DeepL</button></a></div>
   <div class="tabs" role="tablist">
     <button role="tab" id="tko" aria-selected="true">한국어</button>
     <button role="tab" id="tid" aria-selected="false">Indonesia</button>
@@ -337,7 +337,11 @@ const ROWS=[
 ["Tersimpan", "저장했습니다", "Saved", "保存しました", "已保存", "Guardado", "Enregistré", "Naka-save na"],
 ["Gagal terhubung ke Worker", "Worker에 연결하지 못했습니다", "Could not reach the Worker", "Workerに接続できません", "无法连接 Worker", "No se pudo conectar con el Worker", "Impossible de joindre le Worker", "Hindi makakonekta sa Worker"],
 ["🌐 Terjemahkan ayat", "🌐 구절 번역", "🌐 Translate verse", "🌐 節を翻訳", "🌐 翻译经文", "🌐 Traducir versículo", "🌐 Traduire le verset", "🌐 Isalin ang talata"],
-["Gagal", "실패", "Failed", "失敗", "失败", "Error", "Échec", "Nabigo"]
+["Gagal", "실패", "Failed", "失敗", "失败", "Error", "Échec", "Nabigo"],
+["↗ Bagikan", "↗ 공유", "↗ Share", "↗ 共有", "↗ 分享", "↗ Compartir", "↗ Partager", "↗ Ibahagi"],
+["Tata Bahasa", "문법", "Grammar", "文法", "语法", "Gramática", "Grammaire", "Balarila"],
+["Arti dicari otomatis untuk semua kata ayat ini (butuh internet).", "이 구절의 모든 단어 뜻을 자동으로 찾습니다(인터넷 필요).", "Meanings are looked up automatically for every word in this verse (needs internet).", "この節のすべての単語の意味を自動検索します(要インターネット)。", "自动查找本节所有单词的词义（需联网）。", "Los significados de todas las palabras de este versículo se buscan automáticamente (requiere internet).", "Le sens de chaque mot du verset est recherché automatiquement (internet requis).", "Awtomatikong hinahanap ang kahulugan ng bawat salita sa talatang ito (kailangan ng internet)."],
+["(perlu internet)", "(인터넷 필요)", "(needs internet)", "(要インターネット)", "(需联网)", "(requiere internet)", "(internet requis)", "(kailangan ng internet)"]
 ];
 const I18N={},PAT=[];
 UIL.slice(1).forEach((L,i)=>{I18N[L]={};ROWS.forEach(r=>I18N[L][r[0]]=r[i+1])});
@@ -465,9 +469,9 @@ $('wp').onclick=e=>{const a=e.target.dataset.a;if(!a)return;
 function addCard(l,e){const k=l+e[0];if(deck[k]){toast('Sudah ada di kartu');return}deck[k]={l,a:e[0],b:l!=='id'?e[1]:'',c:gl(l,e,LB),box:0,due:today()};save();toast('Ditambahkan ke kartu')}
 
 /* panel ayat */
-function shareTxt(t){if(!t)return;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('Teks disalin')}catch(e){toast('Tidak bisa membagikan')}}}
+function shareTxt(t){if(!t)return;if(window.AndroidApp&&AndroidApp.share){AndroidApp.share(t);return}if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('Teks disalin')}catch(e){toast('Tidak bisa membagikan')}}}
 let lastV=-1;
-function openSheet(){if(lastV!==cur){$('vtr').textContent='';lastV=cur}const tv=txt(BIBLE[cur],LA)||'',gp=GLC[LA]||'auto',gq=GLC[LB]||'en';$('pg').href='https://papago.naver.com/?sk='+gp+'&tk='+gq+'&st='+encodeURIComponent(tv);$('dl').href='https://www.deepl.com/translator#'+gp+'/'+gq+'/'+encodeURIComponent(tv);$('tko').textContent=LANGS[LA].n;$('tid').textContent=LANGS[LB].n;$('si').textContent='🔊 '+LANGS[LB].n;$('sk').textContent='🔊 '+LANGS[LA].n;['ko','id','gram','dict','cmp','ref'].forEach(x=>$('t'+x).setAttribute('aria-selected',x===tab));const v=BIBLE[cur];$('ref').textContent=disp(v.ref);
+function openSheet(){if(lastV!==cur){$('vtr').textContent='';lastV=cur}const tv=txt(BIBLE[cur],LA)||'',gp=GLC[LA]||'auto',gq=GLC[LB]||'en';$('lPg').href='https://papago.naver.com/?sk='+gp+'&tk='+gq+'&st='+encodeURIComponent(tv);$('lDl').href='https://www.deepl.com/translator#'+gp+'/'+gq+'/'+encodeURIComponent(tv);$('tko').textContent=LANGS[LA].n;$('tid').textContent=LANGS[LB].n;$('si').textContent='🔊 '+LANGS[LB].n;$('sk').textContent='🔊 '+LANGS[LA].n;['ko','id','gram','dict','cmp','ref'].forEach(x=>$('t'+x).setAttribute('aria-selected',x===tab));const v=BIBLE[cur];$('ref').textContent=disp(v.ref);
   if(tab==='dict')dict();else if(tab==='gram')gram();else if(tab==='cmp')cmp();else if(tab==='ref')refs();else{const g=gnotes(v,tab==='ko'?LA:LB);
     $('notes').innerHTML=gnote()+g.map(n=>'<div class="g"><h3>'+n.t+'</h3><p>'+n.e+'</p><ul>'+n.x.map(x=>'<li>'+x[0]+(x[1]?' <i>— '+x[1]+'</i>':'')+'</li>').join('')+'</ul></div>').join('')}
   $('fav').textContent=prog.fav[v.ref]?'★ Tersimpan':'☆ Simpan';$('rd').textContent=prog.read[v.ref]?'✓ Sudah dibaca':'Tandai dibaca';
